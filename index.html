@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Motion Studio</title>
+<style>
+body{font-family:Arial;background:#f3f4f6;margin:0;color:#111827}
+header{background:#111827;color:white;padding:22px;font-size:23px;font-weight:bold}
+main{max-width:650px;margin:25px auto;padding:15px}
+.card{background:white;padding:20px;border-radius:16px;margin-top:15px}
+button{padding:13px;border:0;border-radius:10px;background:#4f46e5;color:white;font-weight:bold;margin:5px}
+textarea,input,select{width:100%;padding:12px;margin:10px 0;border:1px solid #ccc;border-radius:9px;box-sizing:border-box}
+#preview{max-width:100%;max-height:260px;display:none;margin:12px auto}
+</style>
+</head>
+<body>
+<header>🎬 AI Motion Studio</header>
+<main>
+<h2>Create your AI Video</h2>
+<div class="card">
+<button onclick="show('text')">Text to Video</button>
+<button onclick="show('photo')">Photo to Video</button>
+<div id="text">
+<h3>Describe your video</h3>
+<textarea id="prompt" placeholder="Describe your video..."></textarea>
+</div>
+<div id="photo" hidden>
+<h3>Upload your photo</h3>
+<input type="file" id="file" accept="image/*">
+<img id="preview">
+<textarea id="motion" placeholder="Describe photo movement..."></textarea>
+</div>
+<h3>Video Ratio</h3>
+<select><option>9:16 Reels</option><option>16:9 YouTube</option><option>1:1 Square</option></select>
+<h3>Duration</h3>
+<select><option>5 seconds</option><option>10 seconds</option></select>
+<button onclick="generate()">Generate Video</button>
+<p id="status">अपना वीडियो बनाने के लिए जानकारी भरें।</p>
+</div>
+</main>
+<script>
+let mode='text';
+function show(m){mode=m;document.getElementById('text').hidden=m!=='text';document.getElementById('photo').hidden=m!=='photo'}
+document.getElementById('file').onchange=e=>{let f=e.target.files[0];if(f){let p=document.getElementById('preview');p.src=URL.createObjectURL(f);p.style.display='block'}};
+function generate(){let s=document.getElementById('status');if(mode==='text'&&!document.getElementById('prompt').value.trim()){s.innerText='पहले Prompt लिखें';return}if(mode==='photo'&&!document.getElementById('file').files.length){s.innerText='पहले फोटो चुनें';return}s.innerText='आपकी जानकारी तैयार है। असली AI वीडियो बनाने के लिए API कनेक्ट करना बाकी है।'}
+</script>
+</body>
+</html>
